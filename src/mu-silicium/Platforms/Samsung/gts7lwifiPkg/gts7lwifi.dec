@@ -1,0 +1,18 @@
+## @file
+#  Declaration file for Samsung Galaxy Tab S7 Wi-Fi (SM-T870, gts7lwifi).
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = gts7lwifiPkg
+  PACKAGE_GUID                   = AEE4F56A-814B-4282-B618-8A034D02B2A1
+  PACKAGE_VERSION                = 0.1
+
+[PcdsFixedAtBuild]
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemManufacturer|"Samsung"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"Galaxy Tab S7 Wi-Fi"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailModel|"gts7lwifi"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"SM-T870"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"Galaxy Tab S7 Wi-Fi"

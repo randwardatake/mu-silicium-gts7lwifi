@@ -1,0 +1,7 @@
+# Build output and caches — never publish these
+Build/
+__pycache__/
+*.pyc
+*.img
+*.fd
+*.efi
