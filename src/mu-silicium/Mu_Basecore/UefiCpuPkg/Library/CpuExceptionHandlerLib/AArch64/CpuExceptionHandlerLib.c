@@ -409,7 +409,7 @@ DumpCpuContext (
   DEBUG ((DEBUG_ERROR, " X24 0x%016lx  X25 0x%016lx  X26 0x%016lx  X27 0x%016lx\n", SystemContext.SystemContextAArch64->X24, SystemContext.SystemContextAArch64->X25, SystemContext.SystemContextAArch64->X26, SystemContext.SystemContextAArch64->X27));
   DEBUG ((DEBUG_ERROR, " X28 0x%016lx   FP 0x%016lx   LR 0x%016lx  \n", SystemContext.SystemContextAArch64->X28, SystemContext.SystemContextAArch64->FP, SystemContext.SystemContextAArch64->LR));
 
-  (VOID)Offset;  // minimal dump: V-block and stack walk removed above
+  (VOID)Offset;  // sub10 minimal dump
   // Attempt to print that we had a synchronous exception to ConOut.  We do
   // this after the serial logging as ConOut's logging is more complex and we
   // aren't guaranteed to succeed.

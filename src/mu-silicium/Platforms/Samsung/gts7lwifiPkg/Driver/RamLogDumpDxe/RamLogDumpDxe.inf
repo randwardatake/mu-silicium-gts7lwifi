@@ -1,0 +1,48 @@
+## @file
+#  RamLogDumpDxe: dumps the FrameBufferSerialPortLib RAM-log ring
+#  (0xB0000000, 4 MB, magic "DBGC") to \mu-log.bin on EVERY FAT volume
+#  (ESP + SD), at ReadyToBoot. Diagnostic tool only; safe to remove.
+#
+#  I write to every SimpleFileSystem volume because during pre-XNU
+#  failures the volumes UniXNU can see and volumes this driver can see
+#  may differ; ESP is the guaranteed-recoverable target, SD is the
+#  payload volume. Best-effort: failures are DEBUG_ENGLISH only.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION    = 0x00010019
+  BASE_NAME      = RamLogDumpDxe
+  FILE_GUID      = CEF3C76D-9099-4741-9524-6089C5BCC06F
+  MODULE_TYPE    = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT    = RamLogDumpEntry
+
+[Sources]
+  RamLogDumpDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  MemoryAllocationLib
+  PrintLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Guids]
+  gEfiEventReadyToBootGuid
+
+[Protocols]
+  gEfiSimpleFileSystemProtocolGuid      ## CONSUMES
+
+[Guids]
+  gEfiFileSystemInfoGuid                ## CONSUMES
+
+[Depex]
+  gEfiSimpleFileSystemProtocolGuid

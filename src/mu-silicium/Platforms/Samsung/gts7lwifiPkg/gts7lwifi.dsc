@@ -62,6 +62,15 @@
   gEfiMdePkgTokenSpaceGuid.PcdDebugPropertyMask|0x0000000E
 
   #
+  # I set the UniXNU log level to DEBUG_INIT (0x01) for the diagnostic build:
+  # the DEC default is DEBUG_INFO (0x40), and PcdDebugPrintErrorLevel
+  # (0x8007EE0F) does not carry the INFO bit, so every UniXNULog line was
+  # filtered out of the DBGC ring. INIT is enabled, so the lines reach
+  # mu-log.bin where I can read them after a boot.
+  #
+  gUniXNUPkgTokenSpaceGuid.PcdUniXNUDebugLevel|0x00000001
+
+  #
   # Platform PEI
   #
   gQcomPkgTokenSpaceGuid.PcdPlatformType|"LA"
@@ -94,3 +103,4 @@
   UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
   UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
   DarwinBootPkg/Driver/DarwinBoot.inf
+  gts7lwifiPkg/Driver/RamLogDumpDxe/RamLogDumpDxe.inf
