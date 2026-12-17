@@ -14,9 +14,11 @@ This repository only carries the firmware side.
 |---|---|
 | `Platforms/Samsung/gts7lwifiPkg/` | New platform package adapted from `pipaPkg` (Xiaomi Pad 5): DSC/FDF/DEC, `MemoryMapLib` (DXE heap `0x98900000..0x9BC00000`, display reserved `0x9C000000..0x9E400000`, Kernel row `0xA0000000..0xB0000000`, firmware FD at `0x9FC00000`, 3 MiB), `ConfigurationMapLib`, `DeviceBuild.py`, include lists, and `RamLogDumpDxe` |
 | `Platforms/Samsung/gts7lwifiPkg/Driver/RamLogDumpDxe/` | Dumps the framebuffer serial RAM log ring (`0xB0000000`, magic `DBGC`) over adb / recovery on request |
+| `Platforms/Samsung/gts7lwifiPkg/Driver/AndroidEntryDxe/` | Prefers the `LoadedImage` device FV for `AndroidLoader` lookup, falls back to scanning FVs, and checks file presence with `ReadFile` instead of `ReadSection` |
 | `Resources/Configs/gts7lwifi.toml` | Build config: FD base `0x9FC00000`, size `0x300000`, `requires_kernel_header = true`, `header_version = 1`, gzip, `append_dtb = true` |
 | `BootShim/BootShim.S` | One-line fix: `.quad FD_SIZE` → `.quad FD_SIZE + 112` (the 112-byte Android boot image header must be counted, otherwise the FD offset is wrong by 112 bytes) |
 | `Silicon/Silicium/SiliciumPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.c` | Serial console hardening: static cursor instead of a framebuffer-tail cursor, cached framebuffer geometry, checked memory-region lookup, and a 4 MiB `DBGC` RAM log ring at `0xB0000000` that mirrors serial output before the framebuffer |
+| `Silicon/Silicium/SiliciumPkg/Library/MsBootOptionsLib/MsBootOptionsLib.c` | Falls back to `ReadFile` when `ReadSection` fails during FV boot option creation |
 | `Mu_Basecore/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c` | Minimal exception dump: I removed the V-register block and the stack walk. On this panel the framebuffer serial path clears the whole screen on Y wrap, which erased the register block; two smaller prints survive |
 
 Everything else in my Mu-Silicium checkout is upstream or belongs to UniXNU's

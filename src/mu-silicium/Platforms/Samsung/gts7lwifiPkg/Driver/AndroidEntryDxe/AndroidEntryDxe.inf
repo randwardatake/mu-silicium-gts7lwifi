@@ -1,0 +1,42 @@
+## @file
+#  Registers the FV-resident AndroidLoader as Boot#### and appends it to
+#  BootOrder (after UniXNU, which remains the default).
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AndroidEntryDxe
+  FILE_GUID                      = 3F7E1A20-9B4C-4D6E-8F1A-2B5C7D9E0F13
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = AndroidEntryDxeEntry
+
+[Sources]
+  AndroidEntryDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  MemoryAllocationLib
+  PrintLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+  UefiRuntimeServicesTableLib
+
+[Guids]
+  gEfiGlobalVariableGuid              ## SOMETIMES_PRODUCES ## Variable:L"Boot####" L"BootOrder"
+
+[Protocols]
+  gEfiFirmwareVolume2ProtocolGuid     ## CONSUMES
+  gEfiLoadedImageProtocolGuid         ## CONSUMES
+
+[Depex]
+  gEfiVariableArchProtocolGuid AND gEfiVariableWriteArchProtocolGuid
